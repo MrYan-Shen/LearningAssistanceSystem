@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: tlias-web-management
+  #数据库的连接信息
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    url: jdbc:mysql://localhost:3306/tlias
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+  #spring事务管理日志
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
+
+#阿里云OSS
+aliyun:
+  oss:
+    endpoint: https://oss-cn-beijing.aliyuncs.com
+    bucketName: java-test188
+    region: cn-beijing
+
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
+
+#Mybatis的相关配置
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    #如果字段名与属性名符合驼峰命名规则，mybatis会自动通过驼峰命名规则映射。驼峰命名规则： abc_xyz => abcXyz
+    map-underscore-to-camel-case: true
+#指定 xml文件的路径
+  mapper-locations: classpath:mapper/*.xml
+
+#reasonable：分页合理化参数，默认值为false。当该参数设置为true时，pageNum<=0时会查询第一页，
+#pageNum>pages（超过总数时），会查询最后一页。默认false 时，直接根据参数进行查询
+pagehelper:
+  reasonable: true
+  helper-dialect: mysql
+
